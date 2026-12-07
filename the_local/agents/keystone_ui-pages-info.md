@@ -27,8 +27,8 @@ as a PDF.
 
 This local declares no commands. The two working surfaces belong elsewhere:
 
-- **Getting the gem into a host app** — adding it, running the engine's and
-  Active Storage's migrations, mounting the engine, the layouts and the settings
+- **Getting the gem into a host app** — adding it, running lineage's, the
+  engine's and Active Storage's migrations, mounting the engine, the layouts and the settings
   file → **`keystone_ui-pages-install`**.
 - **Working with it** — every setting, places, who may view or edit, host
   values, sequences, drawing a page in the host's own screens, making PDFs,
