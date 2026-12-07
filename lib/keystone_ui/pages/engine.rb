@@ -2,6 +2,7 @@
 
 require "rails"
 require "keystone_ui"
+require "lineage"
 require "keystone_ui-react"
 require "keystone_ui/react/mount_helper"
 

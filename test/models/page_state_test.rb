@@ -11,6 +11,12 @@ class KeystoneUi::Pages::PageStateTest < ActiveSupport::TestCase
     assert_equal :draft, @page.state
   end
 
+  test "a published page's version is kept in lineage's versions table" do
+    @page.publish
+
+    assert_equal [ [ "KeystoneUi::Pages::Page", @page.id, 1, "live" ] ], Lineage::Version.where(record_type: "KeystoneUi::Pages::Page").pluck(:record_type, :record_id, :number, :status)
+  end
+
   test "publishing makes a page published" do
     @page.publish
 

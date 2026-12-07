@@ -2,12 +2,12 @@
 
 module KeystoneUi
   module Pages
-    class Version < ActiveRecord::Base
-      self.table_name = "keystone_ui_pages_versions"
+    class Version < Lineage::Version
+      default_scope { where(record_type: "KeystoneUi::Pages::Page") }
 
-      enum :status, { live: "live", superseded: "superseded" }
+      belongs_to :page, class_name: "KeystoneUi::Pages::Page", foreign_key: :record_id
 
-      belongs_to :page, class_name: "KeystoneUi::Pages::Page", inverse_of: :versions
+      alias_attribute :page_id, :record_id
 
       def title
         document["title"]

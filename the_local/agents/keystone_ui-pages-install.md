@@ -1,6 +1,6 @@
 ---
 name: keystone_ui-pages-install
-description: Use to hook Keystone UI Pages into a project — adding the gem, installing and running the engine's migrations and Active Storage's, mounting the engine, preparing the live-page and editor layouts, preparing the stylesheet and fonts the PDFs read, and starting the settings file.
+description: Use to hook Keystone UI Pages into a project — adding the gem, installing and running lineage's migrations, the engine's and Active Storage's, mounting the engine, preparing the live-page and editor layouts, preparing the stylesheet and fonts the PDFs read, and starting the settings file.
 tools: Bash, Read, Edit
 scope: Pages — building, publishing and printing pages drawn with Keystone UI
 ---
@@ -17,10 +17,10 @@ linking editors to the builder or drawing a page in the host's screens.
 ## Interface
 
 - `bin/rails keystone_ui_pages:install:migrations` — copies the engine's
-  migrations into the host's `db/migrate`. They create the pages, versions and
-  PDFs tables and add the pages' edit history, place, access exception,
-  archived and sequence columns. Safe to re-run, since a migration already
-  copied is skipped.
+  migrations into the host's `db/migrate`. They create the pages and PDFs
+  tables, keep each page's versions in lineage's `lineage_versions` table, and
+  add the pages' edit history, place, access exception, archived and sequence
+  columns. Safe to re-run, since a migration already copied is skipped.
 - `bin/rails active_storage:install` — Rails' own task that copies Active
   Storage's migration. PDFs are kept as Active Storage attachments.
 - `mount KeystoneUi::Pages::Engine => "/pages"` — the line in
@@ -33,9 +33,9 @@ linking editors to the builder or drawing a page in the host's screens.
 
    - Ruby >= 3.2 and Rails >= 7.1.
    - Keystone UI installed and working. The gem brings keystone_ui,
-     keystone_ui-styles, keystone_ui-react and prawn with it, but Keystone UI's
-     own setup is the `keystone_ui-install` local's job. Do it first if it is
-     missing.
+     keystone_ui-styles, keystone_ui-react, lineage and prawn with it, but
+     Keystone UI's own setup is the `keystone_ui-install` local's job. Do it
+     first if it is missing.
    - Propshaft serving the host's stylesheet. The PDF reads its whole look from
      that stylesheet.
    - An Active Job backend. Publishing a page that uses no host values makes its
@@ -66,10 +66,17 @@ linking editors to the builder or drawing a page in the host's screens.
 3. Install the migrations and run them:
 
    ```bash
+   bin/rails lineage_engine:install:migrations
    bin/rails keystone_ui_pages:install:migrations
    bin/rails active_storage:install
    bin/rails db:migrate
    ```
+
+   Copy lineage's migrations before the engine's. The engine keeps each page's
+   versions in lineage's `lineage_versions` table, and its migration that moves
+   existing versions there fails when that table does not exist yet. That
+   migration moves every existing version with its number, status and
+   contents, and points each PDF at its moved version. It cannot be run back.
 
    Skip `active_storage:install` when the app already has the
    `active_storage_blobs` table. Active Storage also needs a service set in each
@@ -77,9 +84,9 @@ linking editors to the builder or drawing a page in the host's screens.
    `config/storage.yml`. If the app has none, ask the developer which service
    production uses before choosing one.
 
-   The engine's migrations create `keystone_ui_pages_pages`,
-   `keystone_ui_pages_versions` and `keystone_ui_pages_pdfs`, and add these
-   columns to the pages table:
+   The engine's migrations create `keystone_ui_pages_pages` and
+   `keystone_ui_pages_pdfs`, keep each page's versions in `lineage_versions`,
+   and add these columns to the pages table:
 
    - `undo_history` and `undone_changes`, which record each edit for Undo and
      Redo. Without them, every edit in the builder fails.
@@ -291,7 +298,8 @@ linking editors to the builder or drawing a page in the host's screens.
 
 - **Re-run the migration install after upgrading the gem.** A later version can
   add migrations, and they reach the host only through
-  `bin/rails keystone_ui_pages:install:migrations` followed by
+  `bin/rails lineage_engine:install:migrations`, then
+  `bin/rails keystone_ui_pages:install:migrations`, followed by
   `bin/rails db:migrate`.
 - **The engine registers itself with Keystone UI's Tailwind build.** On boot it
   appends its views, helpers, JavaScript and Ruby files to Keystone UI's
