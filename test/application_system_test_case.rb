@@ -4,6 +4,17 @@ require "test_helper"
 require "capybara/rails"
 require "selenium-webdriver"
 
+module ChromeStorageClearedByOrigin
+  def execute_cdp(cmd, **args)
+    return super unless cmd == "Storage.clearDataForOrigin" && args[:origin] == "*"
+
+    origin = Capybara.current_session.server&.base_url
+    super(cmd, **args, origin: origin) if origin
+  end
+end
+
+Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeStorageClearedByOrigin)
+
 module KeystoneUi
   module Pages
     class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
