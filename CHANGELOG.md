@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- A page's versions are kept in the shared lineage gem's versions table instead of Keystone UI Pages' own, and a migration moves every existing version there with its number, status and contents and points each PDF at its moved version.
+- Keystone UI Pages now depends on lineage, so a host app copies lineage's migrations with `bin/rails lineage_engine:install:migrations` before running this gem's new migration.
+
 ## [0.15.0] - 2026-11-08
 
 ### Added
