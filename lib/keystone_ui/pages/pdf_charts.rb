@@ -41,7 +41,7 @@ module KeystoneUi
       module_function
 
       def bar_chart(surface, fields)
-        chart = Keystone::Ui::BarChartComponent.new(bars: entries(fields[:bars]), show_values: fields[:show_values].to_s == "true")
+        chart = Keystone::Ui::BarChartComponent.new(bars: entries(fields[:bars]).map { |bar| at_or_above_zero(bar) }, show_values: fields[:show_values].to_s == "true")
         surface.plot(height: BAR_CHART_HEIGHT, ratio: BAR_CHART_RATIO) do |plot|
           area = bar_chart_area(plot)
           chart.ticks.each { |tick| plot.line([ placed(area, 0, tick[:y]), placed(area, FULL, tick[:y]) ], **GRID_LINE) }
@@ -185,6 +185,10 @@ module KeystoneUi
 
       def sized(area, across, down)
         [ area[:width] * across / FULL, area[:height] * down / FULL ]
+      end
+
+      def at_or_above_zero(bar)
+        bar[:value].to_s.to_f.negative? ? bar.merge(value: "0") : bar
       end
 
       def entries(given)
