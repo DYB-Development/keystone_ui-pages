@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_31_033356) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_191651) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -76,6 +76,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_31_033356) do
     t.index ["page_id", "number"], name: "index_keystone_ui_pages_versions_on_page_id_and_number", unique: true
     t.index ["page_id"], name: "index_keystone_ui_pages_versions_on_one_live_per_page", unique: true, where: "status = 'live'"
     t.index ["page_id"], name: "index_keystone_ui_pages_versions_on_page_id"
+  end
+
+  create_table "lineage_versions", force: :cascade do |t|
+    t.string "record_type", null: false
+    t.integer "record_id", null: false
+    t.string "account_type"
+    t.integer "account_id"
+    t.string "public_code", null: false
+    t.integer "number", null: false
+    t.integer "started_from_number"
+    t.json "document", default: {}, null: false
+    t.integer "shape", default: 1, null: false
+    t.string "status", default: "draft", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_type", "account_id"], name: "index_lineage_versions_on_account"
+    t.index ["public_code"], name: "index_lineage_versions_on_public_code", unique: true
+    t.index ["record_type", "record_id", "number"], name: "index_lineage_versions_on_record_type_and_record_id_and_number", unique: true
+    t.index ["record_type", "record_id"], name: "index_lineage_versions_on_record"
   end
 
   create_table "teams", force: :cascade do |t|
