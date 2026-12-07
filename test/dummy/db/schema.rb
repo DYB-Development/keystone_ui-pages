@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_191651) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_192615) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -93,6 +93,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_191651) do
     t.datetime "updated_at", null: false
     t.index ["account_type", "account_id"], name: "index_lineage_versions_on_account"
     t.index ["public_code"], name: "index_lineage_versions_on_public_code", unique: true
+    t.index ["record_id"], name: "index_lineage_versions_on_one_live_keystone_ui_page", unique: true, where: "status = 'live' AND record_type = 'KeystoneUi::Pages::Page'"
     t.index ["record_type", "record_id", "number"], name: "index_lineage_versions_on_record_type_and_record_id_and_number", unique: true
     t.index ["record_type", "record_id"], name: "index_lineage_versions_on_record"
   end
@@ -103,6 +104,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_191651) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "keystone_ui_pages_pdfs", "keystone_ui_pages_versions", column: "version_id"
+  add_foreign_key "keystone_ui_pages_pdfs", "lineage_versions", column: "version_id"
   add_foreign_key "keystone_ui_pages_versions", "keystone_ui_pages_pages", column: "page_id"
 end

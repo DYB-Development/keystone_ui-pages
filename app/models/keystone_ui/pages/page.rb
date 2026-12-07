@@ -9,8 +9,12 @@ module KeystoneUi
     class Page < ActiveRecord::Base
       self.table_name = "keystone_ui_pages_pages"
 
+      include Lineage::Versioned
+
+      versioned accounts: false
+
       belongs_to :owner, polymorphic: true, optional: true
-      has_many :versions, -> { order(:number) }, class_name: "KeystoneUi::Pages::Version", dependent: :destroy, inverse_of: :page
+      has_many :versions, -> { order(:number) }, class_name: "KeystoneUi::Pages::Version", as: :record, dependent: :destroy
 
       attribute :document, :json, default: -> { Document.blank }
       attribute :undo_history, :json, default: -> { [] }
@@ -31,14 +35,18 @@ module KeystoneUi
       validate :place_offers_its_elements, if: :will_save_change_to_place?
       validates :access_exception, inclusion: { in: -> { KeystoneUi::Pages.access_exceptions.keys } }, allow_nil: true, if: -> { KeystoneUi::Pages.access_exceptions.any? }
 
-      def publish
+      def publish(version = nil)
+        return super if version
         return if archived_at
 
-        transaction do
-          live_version&.update!(status: :superseded)
-          versions.create!(number: next_number, document: document, status: :live)
-        end.tap { PdfJob.perform_later(self, {}) unless uses_host_values? }
+        transaction { save_version(started_from: live_version).tap { |version| publish(version) } }.tap { PdfJob.perform_later(self, {}) unless uses_host_values? }
       end
+
+      def version_document
+        document
+      end
+
+      def write_back(_changes); end
 
       def uses_host_values?(node = document)
         case node
@@ -89,10 +97,6 @@ module KeystoneUi
 
       def reporting?
         live_version.present? && KeystoneUi::Pages.reported?(place)
-      end
-
-      def next_number
-        (versions.maximum(:number) || 0) + 1
       end
 
       def default_name
