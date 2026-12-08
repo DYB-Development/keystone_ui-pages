@@ -10,15 +10,15 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_192615) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_212140) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
     t.bigint "record_id", null: false
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
-    t.index ["blob_id"], name: "index_active_storage_attachments_on_blob_id"
-    t.index ["record_type", "record_id", "name", "blob_id"], name: "index_active_storage_attachments_uniqueness", unique: true
+    t.index [ "blob_id" ], name: "index_active_storage_attachments_on_blob_id"
+    t.index [ "record_type", "record_id", "name", "blob_id" ], name: "index_active_storage_attachments_uniqueness", unique: true
   end
 
   create_table "active_storage_blobs", force: :cascade do |t|
@@ -30,13 +30,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_192615) do
     t.bigint "byte_size", null: false
     t.string "checksum"
     t.datetime "created_at", null: false
-    t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
+    t.index [ "key" ], name: "index_active_storage_blobs_on_key", unique: true
   end
 
   create_table "active_storage_variant_records", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.string "variation_digest", null: false
-    t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+    t.index [ "blob_id", "variation_digest" ], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
   create_table "keystone_ui_pages_pages", force: :cascade do |t|
@@ -53,8 +53,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_192615) do
     t.string "access_exception"
     t.datetime "archived_at"
     t.string "sequence_key"
-    t.index ["owner_type", "owner_id", "slug"], name: "index_keystone_ui_pages_pages_on_owner_and_slug", unique: true
-    t.index ["owner_type", "owner_id"], name: "index_keystone_ui_pages_pages_on_owner"
+    t.index [ "owner_type", "owner_id", "slug" ], name: "index_keystone_ui_pages_pages_on_owner_and_slug", unique: true
+    t.index [ "owner_type", "owner_id" ], name: "index_keystone_ui_pages_pages_on_owner"
   end
 
   create_table "keystone_ui_pages_pdfs", force: :cascade do |t|
@@ -62,20 +62,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_192615) do
     t.string "values_digest", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["version_id", "values_digest"], name: "index_keystone_ui_pages_pdfs_on_version_id_and_values_digest", unique: true
-    t.index ["version_id"], name: "index_keystone_ui_pages_pdfs_on_version_id"
-  end
-
-  create_table "keystone_ui_pages_versions", force: :cascade do |t|
-    t.integer "page_id", null: false
-    t.integer "number", null: false
-    t.json "document", null: false
-    t.string "status", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["page_id", "number"], name: "index_keystone_ui_pages_versions_on_page_id_and_number", unique: true
-    t.index ["page_id"], name: "index_keystone_ui_pages_versions_on_one_live_per_page", unique: true, where: "status = 'live'"
-    t.index ["page_id"], name: "index_keystone_ui_pages_versions_on_page_id"
+    t.index [ "version_id", "values_digest" ], name: "index_keystone_ui_pages_pdfs_on_version_id_and_values_digest", unique: true
+    t.index [ "version_id" ], name: "index_keystone_ui_pages_pdfs_on_version_id"
   end
 
   create_table "lineage_versions", force: :cascade do |t|
@@ -91,11 +79,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_192615) do
     t.string "status", default: "draft", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["account_type", "account_id"], name: "index_lineage_versions_on_account"
-    t.index ["public_code"], name: "index_lineage_versions_on_public_code", unique: true
-    t.index ["record_id"], name: "index_lineage_versions_on_one_live_keystone_ui_page", unique: true, where: "status = 'live' AND record_type = 'KeystoneUi::Pages::Page'"
-    t.index ["record_type", "record_id", "number"], name: "index_lineage_versions_on_record_type_and_record_id_and_number", unique: true
-    t.index ["record_type", "record_id"], name: "index_lineage_versions_on_record"
+    t.index [ "account_type", "account_id" ], name: "index_lineage_versions_on_account"
+    t.index [ "public_code" ], name: "index_lineage_versions_on_public_code", unique: true
+    t.index [ "record_id" ], name: "index_lineage_versions_on_one_live_keystone_ui_page", unique: true, where: "status = 'live' AND record_type = 'KeystoneUi::Pages::Page'"
+    t.index [ "record_type", "record_id", "number" ], name: "index_lineage_versions_on_record_type_and_record_id_and_number", unique: true
+    t.index [ "record_type", "record_id" ], name: "index_lineage_versions_on_record"
   end
 
   create_table "teams", force: :cascade do |t|
@@ -105,5 +93,4 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_192615) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "keystone_ui_pages_pdfs", "lineage_versions", column: "version_id"
-  add_foreign_key "keystone_ui_pages_versions", "keystone_ui_pages_pages", column: "page_id"
 end
