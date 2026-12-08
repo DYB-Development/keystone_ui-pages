@@ -187,6 +187,8 @@ module KeystoneUi
         [ area[:width] * across / FULL, area[:height] * down / FULL ]
       end
 
+      def bars_at_or_above_zero(values) = values.merge(bars: Array(values[:bars]).map { |bar| at_or_above_zero(bar) })
+
       def at_or_above_zero(bar)
         bar[:value].to_s.to_f.negative? ? bar.merge(value: "0") : bar
       end

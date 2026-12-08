@@ -3,14 +3,14 @@
 module KeystoneUi
   module Pages
     class Catalog
-      Element = Data.define(:key, :name, :component, :fields, :body, :icon, :group, :align, :placed, :pdf)
+      Element = Data.define(:key, :name, :component, :fields, :body, :icon, :group, :align, :placed, :pdf, :prepare)
 
       def initialize
         @elements = {}
       end
 
-      def register(key:, name:, component:, fields:, body: nil, icon: nil, group: nil, align: nil, placed: false, pdf: nil)
-        @elements[key.to_sym] = Element.new(key: key.to_sym, name: name, component: component, fields: fields, body: body, icon: icon, group: group, align: align, placed: placed, pdf: pdf)
+      def register(key:, name:, component:, fields:, body: nil, icon: nil, group: nil, align: nil, placed: false, pdf: nil, prepare: nil)
+        @elements[key.to_sym] = Element.new(key: key.to_sym, name: name, component: component, fields: fields, body: body, icon: icon, group: group, align: align, placed: placed, pdf: pdf, prepare: prepare)
       end
 
       def leave_out(*keys)

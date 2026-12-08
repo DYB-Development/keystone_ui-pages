@@ -182,6 +182,7 @@ module KeystoneUi
       def component_for(element)
         definition = KeystoneUi::Pages.catalog.find(element["key"])
         values = definition.fields.reject { |field| field[:classes] }.to_h { |field| [ field[:key].to_sym, field_value(field, filled(element["fields"][field[:key].to_s]) || field[:default]) ] }
+        values = definition.prepare.call(values) if definition.prepare
         values.merge!(element_id: element["id"], version: @drawn_version) if definition.placed
         return send(definition.component, **values) unless definition.body
 

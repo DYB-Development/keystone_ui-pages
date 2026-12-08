@@ -114,7 +114,7 @@ module KeystoneUi
                                  { "label" => "Prepared for", "value" => "Your client" },
                                  { "label" => "Issued", "value" => "1 October" } ] },
                     { key: :align, label: "Values", kind: :one_of, options: %w[start end], default: "start" } ])
-        catalog.register(key: :bar_chart, name: "Bar chart", component: :ui_bar_chart, icon: :bars, group: "Data", pdf: PdfCharts.method(:bar_chart),
+        catalog.register(key: :bar_chart, name: "Bar chart", component: :ui_bar_chart, icon: :bars, group: "Data", pdf: PdfCharts.method(:bar_chart), prepare: PdfCharts.method(:bars_at_or_above_zero),
           fields: [ { key: :bars, label: "Bars", kind: :data,
                       default: [ { "label" => "Mon", "value" => "3" }, { "label" => "Tue", "value" => "5" }, { "label" => "Wed", "value" => "2" },
                                  { "label" => "Sat", "value" => "1", "shaded" => true } ] },
