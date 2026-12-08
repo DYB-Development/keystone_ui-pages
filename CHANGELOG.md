@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-08
+
+### Fixed
+- A live page or the page builder draws a bar chart whose bar has a value below zero at zero, the same way its PDF does, instead of raising the error keystone_ui 0.118 gives for a value below zero.
+- A catalog element takes an optional `prepare:` step that adjusts its values before its component draws them.
+
 ## [0.16.0] - 2026-12-08
 
 ### Changed
