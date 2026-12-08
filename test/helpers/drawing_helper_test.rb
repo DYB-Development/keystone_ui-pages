@@ -532,6 +532,16 @@ class KeystoneUi::Pages::DrawingHelperTest < ActionView::TestCase
     assert_equal 2, css_select("rect.ks-bar-chart-bar").size
   end
 
+  test "the builder draws a bar chart whose bar is typed below zero instead of raising" do
+    column_id = @document["sections"][0]["rows"][0]["columns"][0]["id"]
+    added = KeystoneUi::Pages::Operations.add(@document, "bar_chart", column_id: column_id)
+    added["sections"][0]["rows"][0]["columns"][0]["elements"][0]["fields"]["bars"] = [ { "label" => "Mon", "value" => "3" }, { "label" => "Tue", "value" => "-2" } ]
+
+    render html: drawn_document(added, editing: true)
+
+    assert_equal 2, css_select("rect.ks-bar-chart-bar").size
+  end
+
   test "a line chart draws the series and labels the host supplies" do
     column_id = @document["sections"][0]["rows"][0]["columns"][0]["id"]
     added = KeystoneUi::Pages::Operations.add(@document, "line_chart", column_id: column_id)
