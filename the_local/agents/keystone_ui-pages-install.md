@@ -76,7 +76,9 @@ linking editors to the builder or drawing a page in the host's screens.
    versions in lineage's `lineage_versions` table, and its migration that moves
    existing versions there fails when that table does not exist yet. That
    migration moves every existing version with its number, status and
-   contents, and points each PDF at its moved version. It cannot be run back.
+   contents, and points each PDF at its moved version. A later migration then drops
+   `keystone_ui_pages_versions`, and keeps it in place with an error if any of its
+   versions is not yet in `lineage_versions`. Neither can be run back.
 
    Skip `active_storage:install` when the app already has the
    `active_storage_blobs` table. Active Storage also needs a service set in each

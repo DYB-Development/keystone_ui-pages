@@ -93,3 +93,4 @@ sources:
   - db/migrate/20261016120000_add_edit_history_to_keystone_ui_pages_pages.rb
   - db/migrate/20261031033356_add_sequence_key_to_keystone_ui_pages_pages.rb
   - db/migrate/20261207192615_move_keystone_ui_pages_versions_onto_lineage.rb
+  - db/migrate/20261208212140_drop_keystone_ui_pages_versions.rb

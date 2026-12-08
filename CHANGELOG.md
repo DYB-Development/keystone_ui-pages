@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-08
+
+### Changed
+- A migration drops the `keystone_ui_pages_versions` table once every page version in it is in lineage's versions table, and stops with an error, keeping the table, if any is not.
+
 ## [0.16.1] - 2026-12-08
 
 ### Fixed
